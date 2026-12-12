@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function admin() { return request.auth != null && request.auth.token.email == "admin@xiaotu-warren.com"; } // 改成你的後台信箱
+    match /events/{d} {
+      allow read: if true;
+      allow write: if admin();
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sessions']);
+    }
+    match /bookings/{code} {
+      allow get: if true;
+      allow list: if admin();
+      allow create: if request.resource.data.status == "active";
+      allow update: if admin() || (resource.data.status == "active"
+        && request.resource.data.status == "cancelled"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+    }
+    match /shifts/{d} { allow read, write: if admin(); }
+  }
+}

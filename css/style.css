@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500&family=Noto+Sans+TC:wght@300;400&display=swap");
+:root{--bg:#0d0d0f;--bg2:#1a1a1d;--gold:#c9a96e;--brown:#3b2a22;--caramel:#8a5a3b;--ink:#ede6d6;--mute:#a89f91;--serif:"Noto Serif TC",serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.9 "Noto Sans TC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 5vw;border-bottom:1px solid #c9a96e33}
+.logo{font:500 22px var(--serif);color:var(--gold);text-decoration:none;letter-spacing:.2em}
+.logo small{font:300 12px "Noto Sans TC";color:var(--mute);margin-left:10px;letter-spacing:.15em}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:2px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
+main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:56px 5vw}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:.12em;color:var(--gold)}
+h1{font-size:34px;margin:0 0 24px}h2{font-size:22px;margin:40px 0 12px}
+p{max-width:34em}
+.hero{text-align:center;padding:14vh 0 8vh}
+.hero h1{font-size:clamp(56px,14vw,120px);font-weight:300;letter-spacing:.3em;margin:0;padding-left:.3em}
+.hero .sub{font-family:var(--serif);color:var(--mute);letter-spacing:.5em;margin:4px 0 36px}
+.hero p{margin:0 auto 40px}
+.btn,button{background:none;border:1px solid var(--gold);color:var(--gold);padding:10px 28px;font:inherit;letter-spacing:.2em;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,button:hover{background:var(--gold);color:var(--bg)}
+button:disabled{opacity:.4;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px}
+.card .ph{aspect-ratio:3/4;background:linear-gradient(160deg,var(--brown),var(--bg2));border:1px solid #c9a96e44;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:12px 0 0;font-size:18px}.card p{margin:0;color:var(--mute);font-size:14px}
+.menu{list-style:none;padding:0;max-width:520px}
+.menu li{display:flex;align-items:baseline;gap:12px;padding:8px 0}
+.menu i{flex:1;border-bottom:1px dotted #c9a96e66}.menu b{font-weight:300;color:var(--mute)}
+input[type=text],input[type=password],input[type=date]{width:100%;max-width:360px;background:var(--bg2);border:1px solid #c9a96e55;color:var(--ink);padding:10px 12px;font:inherit;margin:4px 0 14px;display:block}
+label{color:var(--mute);font-size:14px}
+.slot{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid #c9a96e33;margin:8px 0;max-width:420px;cursor:pointer}
+.slot:has(input:checked){background:var(--brown);border-color:var(--gold)}
+.slot.full{opacity:.4;cursor:not-allowed}
+.msg{color:var(--caramel)}.ok{color:var(--gold)}
+.code{font:500 28px var(--serif);letter-spacing:.3em;color:var(--gold);border:1px solid var(--gold);padding:14px 20px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #c9a96e22}th{color:var(--gold);font-weight:300}
+.chip{margin:4px 6px 4px 0;padding:6px 16px;letter-spacing:.1em}.chip.on{background:var(--gold);color:var(--bg)}
+footer{display:flex;justify-content:space-between;padding:24px 5vw;border-top:1px solid #c9a96e33;color:var(--mute);font-size:13px}
+footer a{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.hero{animation:in 1.6s ease both}@keyframes in{from{opacity:0}}}

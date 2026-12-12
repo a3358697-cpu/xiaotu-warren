@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>後台</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main>
+<form id="login"><h1>後台</h1><label>密碼</label><input id="pw" type="password" required autocomplete="current-password"><p id="err" class="msg"></p><button>登入</button></form>
+<div id="panel" hidden>
+<h1>後台</h1><label>日期</label><input id="date" type="date">
+<h2>場次</h2><div id="ev"></div>
+<h2>今日出勤（點名字切換）</h2><div id="sh"></div>
+<h2>預約名單</h2><p id="cnt"></p><button id="csv">匯出 CSV</button>
+<div style="overflow-x:auto"><table><thead><tr><th>時段</th><th>角色名</th><th>伺服器</th><th>Discord</th><th>狀態</th><th>編號</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>更改密碼</h2><input id="np" type="password" placeholder="新密碼（至少 8 字元）" autocomplete="new-password"><button id="chg">更新密碼</button>
+<p><button id="out">登出</button></p>
+</div></main><script type="module" src="js/admin.js"></script></body></html>
