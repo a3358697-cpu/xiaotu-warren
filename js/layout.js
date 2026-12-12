@@ -1,6 +1,10 @@
 import { CONFIG as C } from "../config.js";
-const pages=[["index.html","首頁"],["about.html","關於"],["staff.html","店員"],["menu.html","菜單"],["rules.html","須知"],["book.html","預約"],["cancel.html","取消預約"]];
+const pages=[["services.html","服務","Services"],["staff.html","店員","Cast"],["menu.html","菜單","Menu"],["rules.html","須知","Rules"],["book.html","預約","Reserve"]];
 const cur=document.body.dataset.page;
 document.title=`${document.title}｜${C.shopName} ${C.subName}`;
-document.body.insertAdjacentHTML("afterbegin",`<header><a class="logo" href="index.html">${C.shopName}<small>${C.subName}</small></a><nav>${pages.map(([h,t])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}</a>`).join("")}</nav></header>`);
-document.body.insertAdjacentHTML("beforeend",`<footer><span>${C.shopName} ${C.subName}</span><a href="${C.discord}" target="_blank" rel="noopener">加入 Discord</a></footer>`);
+document.body.insertAdjacentHTML("afterbegin",`<header class="top"><a class="logo" href="index.html">${C.shopName}</a><button class="mbtn" aria-expanded="false" aria-controls="ov">MENU</button></header><div id="ov" class="ov" hidden><nav>${pages.map(([h,t,e])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}<small>${e}</small></a>`).join("")}</nav><a class="cx" href="cancel.html">取消預約</a></div><a class="dc" href="${C.discord}" target="_blank" rel="noopener">Discord</a>`);
+const b=document.querySelector(".mbtn"),o=document.getElementById("ov");
+const set=v=>{o.hidden=!v;b.setAttribute("aria-expanded",v);b.textContent=v?"CLOSE":"MENU";document.body.classList.toggle("lock",v)};
+b.onclick=()=>set(o.hidden);
+addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+document.querySelectorAll("main > *").forEach((el,i)=>el.style.setProperty("--i",i));
