@@ -35,7 +35,8 @@ service cloud.firestore {
       let b = request.resource.data;
       let e = get(evPath(b.event)).data;
       let ea = getAfter(evPath(b.event)).data;
-      return b.keys().hasOnly(['event', 'session', 'sessionLabel', 'name', 'server', 'status', 'created'])
+      return b.keys().hasOnly(['event', 'session', 'sessionLabel', 'name', 'server', 'note', 'status', 'created'])
+        && (!('note' in b) || (b.note is string && b.note.size() <= 200))
         && b.status == "active"
         && b.session in ['A', 'B']
         && b.name is string && b.name.size() > 0 && b.name.size() <= 40

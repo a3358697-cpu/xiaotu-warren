@@ -4,19 +4,21 @@
 <h1>預約</h1>
 <section><h2>預約說明</h2><ul class="list">
 <li>每場分兩個時段，每段 5 位，共 10 位。</li>
-<li>預約只能填自己的角色，請自行前往。同行的朋友請各自預約，到場後可以一起進包廂。</li>
-<li>時段只用來分流入場。可以早到，也可以晚點離開，遲到也能入內，我們不趕人。</li>
+<li>預約僅限本人，只能填寫自己的角色，也不接受攜伴同行，請自行前往。</li>
+<li>時段僅作入場分流之用。早到、晚走、遲到皆無妨，我們不會催促。</li>
 <li>額滿即關閉，不接受候補。</li>
-<li>預約成功會得到一組預約編號，取消時需要用到，請自行記下。</li>
-<li>不能來的話，請到「取消預約」頁自行取消，名額會立刻釋出。店家不會另行聯絡。</li>
-<li>預約後請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動都在群裡。</li>
+<li>預約成功後會得到一組預約編號，取消時需要用到，請自行記下。</li>
+<li>若臨時無法前來，煩請至「取消預約」頁自行取消，席位會立刻釋出。店家不會另行聯絡。</li>
+<li>預約後請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動皆在群內發布；若遺忘預約編號，也可在群內詢問。</li>
 <li>地點：<span data-addr></span></li>
-<li>本店為一般 RP 場所，不提供 ERP。</li>
+<li>為了保護宵侍，本店僅供一般 RP，不提供 ERP。</li>
 </ul></section>
-<form id="f"><div id="events"></div><h2>基本資料</h2>
+<form id="f"><h2>基本資料</h2>
 <label>角色名</label><input id="name" type="text" required maxlength="40">
-<label>伺服器</label><input id="server" type="text" required maxlength="20">
+<label>伺服器</label><select id="server" required><option value="">請選擇伺服器</option><option>伊弗利特</option><option>利維坦</option><option>奧汀</option><option>巴哈姆特</option><option>鳳凰</option><option>泰坦</option></select>
+<h2>選擇時段</h2><div id="events"></div>
+<label>備註（選填）</label><textarea id="note" rows="3" maxlength="200"></textarea>
 <p><label><input type="checkbox" required> 我已閱讀預約說明與<a href="rules.html" target="_blank" style="color:var(--gold)">入店須知</a>，了解 15 分鐘機制、不指名、額滿不候補與取消規則。</label></p>
 <p id="err" class="msg"></p><button id="go">送出預約</button></form>
-<div id="done" hidden><p class="ok">預約完成。請記下這組編號，取消預約時需要用到。店家不會另行聯絡。</p><p class="code" id="code"></p><p>地點：<span data-addr></span></p><p>請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動都在群裡。</p></div>
+<div id="done" hidden><p class="ok">預約完成。請記下這組編號，取消預約時需要用到。店家不會另行聯絡。</p><p class="code" id="code"></p><p>地點：<span data-addr></span></p><p>請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動皆在群內發布；若遺忘預約編號，也可在群內詢問。</p></div>
 </main><script type="module" src="js/layout.js"></script><script type="module" src="js/book.js"></script></body></html>

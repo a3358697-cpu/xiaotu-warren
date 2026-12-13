@@ -10,7 +10,7 @@ onAuthStateChanged(auth,u=>{$("#login").hidden=!!u;$("#panel").hidden=!u;if(u)lo
 $("#out").onclick=()=>signOut(auth);
 $("#chg").onclick=async()=>{const p=$("#np").value;if(p.length<8)return alert("密碼至少 8 個字元");try{await updatePassword(auth.currentUser,p);$("#np").value="";alert("密碼已更新")}catch{alert("請先登出再重新登入後，再更改密碼")}};
 $("#date").value=new Date().toLocaleDateString("sv");$("#date").onchange=load;
-$("#csv").onclick=()=>{const h="時段,角色名,伺服器,狀態,編號\n"+rows.map(r=>[r.sessionLabel,r.name,r.server,r.status,r.code].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+h],{type:"text/csv"}));a.download=`預約_${$("#date").value}.csv`;a.click()};
+$("#csv").onclick=()=>{const h="時段,角色名,伺服器,備註,狀態,編號\n"+rows.map(r=>[r.sessionLabel,r.name,r.server,r.note,r.status,r.code].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+h],{type:"text/csv"}));a.download=`預約_${$("#date").value}.csv`;a.click()};
 $("#tb").onclick=async e=>{
   const c=e.target.dataset.c;if(!c||!confirm("確定取消這筆預約？名額會釋出。"))return;
   try{await fs.runTransaction(db,async t=>{
@@ -38,5 +38,5 @@ async function load(){
   rows=q.docs.map(x=>({code:x.id,...x.data()})).sort((a,b)=>(a.session+a.name).localeCompare(b.session+b.name));
   const act=rows.filter(r=>r.status==="active").length;
   $("#cnt").textContent=`有效預約 ${act} 人，已取消 ${rows.length-act} 人`;
-  $("#tb").innerHTML=rows.map(r=>`<tr><td>${esc(r.sessionLabel)}</td><td>${esc(r.name)}</td><td>${esc(r.server)}</td><td>${r.status==="active"?"有效":"已取消"}</td><td>${r.code}</td><td>${r.status==="active"?`<button class="chip" data-c="${r.code}">取消</button>`:""}</td></tr>`).join("");
+  $("#tb").innerHTML=rows.map(r=>`<tr><td>${esc(r.sessionLabel)}</td><td>${esc(r.name)}</td><td>${esc(r.server)}</td><td>${esc(r.note)}</td><td>${r.status==="active"?"有效":"已取消"}</td><td>${r.code}</td><td>${r.status==="active"?`<button class="chip" data-c="${r.code}">取消</button>`:""}</td></tr>`).join("");
 }
