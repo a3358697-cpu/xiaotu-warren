@@ -104,3 +104,5 @@ select{appearance:none;cursor:pointer}
 .flow li{font-size:15px}
 .flow li::after{content:"›";margin-left:14px;color:var(--gold)}
 .flow li:last-child::after{content:""}
+h1,h2,.lead{color:var(--gold)}
+.entry h1{color:var(--ink)}
