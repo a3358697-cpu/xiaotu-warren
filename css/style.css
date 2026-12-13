@@ -45,9 +45,6 @@ body.home{background:linear-gradient(180deg,#0b0a0980 0,#0b0a0940 35%,#0b0a09f0 
 .entry .next:hover{color:var(--gold)}
 /* sections */
 main>section+section{border-top:1px solid var(--line);margin-top:56px;padding-top:56px}
-.flow{display:flex;gap:0;margin:8px 0 0;counter-reset:s}
-.flow li{flex:1;border-top:1px solid var(--gold);padding-top:14px;counter-increment:s;font-size:14px;line-height:1.7}
-.flow li::before{content:counter(s);display:block;color:var(--gold);font:400 13px var(--serif)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
 .list li{margin-bottom:10px;max-width:36em}
 .cols li{margin-bottom:14px;font-size:15px;line-height:1.9}
@@ -98,8 +95,12 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:no-preference){main>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 120ms)}}
 @media(max-width:860px){.bar,.top .dc{display:none}.top{grid-template-columns:1fr auto}.top .mbtn{display:inline-block}}
-@media(max-width:720px){.duo{grid-template-columns:1fr;gap:40px}.split:has(.shot),.split.rev:has(.shot){grid-template-columns:1fr;gap:28px}.rev .shot{order:0}.cols{grid-template-columns:1fr;gap:36px}.stage{grid-template-columns:1fr;gap:28px}.pic{max-width:300px}.flow{flex-direction:column;gap:14px}.ov nav a{font-size:28px}}
+@media(max-width:720px){.duo{grid-template-columns:1fr;gap:40px}.split:has(.shot),.split.rev:has(.shot){grid-template-columns:1fr;gap:28px}.rev .shot{order:0}.cols{grid-template-columns:1fr;gap:36px}.stage{grid-template-columns:1fr;gap:28px}.pic{max-width:300px}.ov nav a{font-size:28px}}
 textarea{max-width:520px;resize:vertical}
 select{appearance:none;cursor:pointer}
 .lead{font:500 20px var(--f);letter-spacing:.2em;margin:48px 0 0}
 .info .rs{color:var(--mute);font-size:14px;margin-top:-6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;list-style:none;padding:0;margin:24px 0 0}
+.flow li{font-size:15px}
+.flow li::after{content:"›";margin-left:14px;color:var(--gold)}
+.flow li:last-child::after{content:""}

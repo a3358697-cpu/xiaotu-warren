@@ -1,5 +1,5 @@
 import { CONFIG as C } from "../config.js";
-const pages=[["services.html","服務"],["staff.html","宵侍"],["menu.html","菜單"],["rules.html","須知"],["book.html","預約"],["cancel.html","取消預約"]];
+const pages=[["services.html","服務"],["staff.html","月兔"],["menu.html","菜單"],["rules.html","須知"],["book.html","預約"],["cancel.html","取消預約"]];
 const cur=document.body.dataset.page;
 const links=pages.map(([h,t])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}</a>`).join("");
 document.title=`${document.title}｜${C.shopName} ${C.subName}`;
