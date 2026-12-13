@@ -6,7 +6,7 @@ const ph=s=>s.img?`<img src="${esc(s.img)}" alt="${esc(s.name)}">`:"";
 th.innerHTML=a.map((s,i)=>`<button data-i="${i}" aria-label="${esc(s.name)}"><span class="tp">${ph(s)}</span></button>`).join("");
 function show(i){
   cur=(i+a.length)%a.length;const s=a[cur];
-  st.innerHTML=`<div class="pic">${ph(s)}</div><div class="info"><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tag)}</p>${s.topics?.length?`<h3>想聊的事</h3><ul>${s.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${s.drink?`<h3>推薦飲品</h3><p>${esc(s.drink)}</p>`:""}${s.services?.length?`<h3>個人服務</h3><p>${s.services.map(esc).join("、")}</p>`:""}</div>`;
+  st.innerHTML=`<div class="pic">${ph(s)}</div><div class="info"><h2>${esc(s.name)}</h2><p class="tag">${esc(s.tag)}</p>${s.topics?.length?`<h3>擅長的話題</h3><ul>${s.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${s.recommend?`<h3>餐點推薦</h3><p>${esc(s.recommend)}</p>`:""}${s.services?.length?`<h3>個人服務</h3><p>${s.services.map(esc).join("、")}</p>`:""}</div>`;
   st.classList.remove("in");void st.offsetWidth;st.classList.add("in");
   th.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===cur));
 }

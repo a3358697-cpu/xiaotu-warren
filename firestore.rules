@@ -1,19 +1,74 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function admin() { return request.auth != null && request.auth.token.email == "admin@example.com"; } // 改成你的後台信箱
-    match /events/{d} {
+
+    function admin() {
+      return request.auth != null && request.auth.token.email == "admin@xiaotu-warren.com";
+    }
+    function evPath(id) { return /databases/$(db)/documents/events/$(id); }
+    function bkPath(id) { return /databases/$(db)/documents/bookings/$(id); }
+
+    // 客人更新場次人數：每次只能加 1 或減 1，且必須對應同一筆交易裡的預約新增／取消
+    function countOk(eid) {
+      let a = resource.data;
+      let b = request.resource.data;
+      let dA = b.sessions.A.count - a.sessions.A.count;
+      let dB = b.sessions.B.count - a.sessions.B.count;
+      let bk = bkPath(b.last);
+      return b.diff(a).affectedKeys().hasOnly(['sessions', 'last'])
+        && b.open == a.open
+        && b.sessions.A.label == a.sessions.A.label && b.sessions.A.cap == a.sessions.A.cap
+        && b.sessions.B.label == a.sessions.B.label && b.sessions.B.cap == a.sessions.B.cap
+        && b.sessions.A.count >= 0 && b.sessions.A.count <= b.sessions.A.cap
+        && b.sessions.B.count >= 0 && b.sessions.B.count <= b.sessions.B.cap
+        && ((dA == 1 && dB == 0) || (dA == -1 && dB == 0) || (dA == 0 && dB == 1) || (dA == 0 && dB == -1))
+        && (
+          ((dA + dB) == 1 && !exists(bk) && existsAfter(bk) && getAfter(bk).data.event == eid)
+          ||
+          ((dA + dB) == -1 && exists(bk) && get(bk).data.status == "active"
+            && getAfter(bk).data.status == "cancelled" && get(bk).data.event == eid)
+        );
+    }
+
+    // 客人新增預約：場次要開放、還有名額，且同一筆交易裡該時段人數剛好加 1
+    function bookOk(code) {
+      let b = request.resource.data;
+      let e = get(evPath(b.event)).data;
+      let ea = getAfter(evPath(b.event)).data;
+      return b.keys().hasOnly(['event', 'session', 'sessionLabel', 'name', 'server', 'status', 'created'])
+        && b.status == "active"
+        && b.session in ['A', 'B']
+        && b.name is string && b.name.size() > 0 && b.name.size() <= 40
+        && b.server is string && b.server.size() > 0 && b.server.size() <= 20
+        && b.sessionLabel == e.sessions[b.session].label
+        && b.created == request.time
+        && e.open == true
+        && e.sessions[b.session].count < e.sessions[b.session].cap
+        && ea.sessions[b.session].count == e.sessions[b.session].count + 1
+        && ea.last == code;
+    }
+
+    // 客人取消預約：只能把狀態改成已取消，且同一筆交易裡該時段人數剛好減 1
+    function cancelOk(code) {
+      let b = resource.data;
+      let n = request.resource.data;
+      return b.status == "active" && n.status == "cancelled"
+        && n.diff(b).affectedKeys().hasOnly(['status'])
+        && getAfter(evPath(b.event)).data.last == code
+        && getAfter(evPath(b.event)).data.sessions[b.session].count
+           == get(evPath(b.event)).data.sessions[b.session].count - 1;
+    }
+
+    match /events/{eid} {
       allow read: if true;
-      allow write: if admin();
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sessions']);
+      allow create, delete: if admin();
+      allow update: if admin() || countOk(eid);
     }
     match /bookings/{code} {
       allow get: if true;
       allow list: if admin();
-      allow create: if request.resource.data.status == "active";
-      allow update: if admin() || (resource.data.status == "active"
-        && request.resource.data.status == "cancelled"
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow create: if bookOk(code);
+      allow update: if admin() || cancelOk(code);
     }
     match /shifts/{d} { allow read, write: if admin(); }
   }

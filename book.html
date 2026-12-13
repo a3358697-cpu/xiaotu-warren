@@ -1,5 +1,22 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>預約</title><link rel="stylesheet" href="css/style.css"></head>
 <body data-page="book.html"><main>
-<h1>預約</h1><form id="f"><div id="events"></div><h2>基本資料</h2><label>角色名</label><input id="name" type="text" required maxlength="40"><label>伺服器</label><input id="server" type="text" required maxlength="20"><label>Discord（選填）</label><input id="dc" type="text" maxlength="40"><p><label><input type="checkbox" required> 我已閱讀<a href="rules.html" target="_blank" style="color:var(--gold)">入店須知</a>，了解 15 分鐘機制、不指名、額滿不候補與取消規則。預約僅限本人，請自行前往。</label></p><p id="err" class="msg"></p><button id="go">送出預約</button></form><div id="done" hidden><p class="ok">預約完成。請記下這組編號，取消預約時需要用到。</p><p class="code" id="code"></p></div>
+<h1>預約</h1>
+<section><h2>預約說明</h2><ul class="list">
+<li>每場分兩個時段，每段 5 位，共 10 位。</li>
+<li>預約只能填自己的角色，請自行前往。同行的朋友請各自預約，到場後可以一起進包廂。</li>
+<li>時段只用來分流入場。可以早到，也可以晚點離開，遲到也能入內，我們不趕人。</li>
+<li>額滿即關閉，不接受候補。</li>
+<li>預約成功會得到一組預約編號，取消時需要用到，請自行記下。</li>
+<li>不能來的話，請到「取消預約」頁自行取消，名額會立刻釋出。店家不會另行聯絡。</li>
+<li>預約後請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動都在群裡。</li>
+<li>地點：<span data-addr></span></li>
+<li>本店為一般 RP 場所，不提供 ERP。</li>
+</ul></section>
+<form id="f"><div id="events"></div><h2>基本資料</h2>
+<label>角色名</label><input id="name" type="text" required maxlength="40">
+<label>伺服器</label><input id="server" type="text" required maxlength="20">
+<p><label><input type="checkbox" required> 我已閱讀預約說明與<a href="rules.html" target="_blank" style="color:var(--gold)">入店須知</a>，了解 15 分鐘機制、不指名、額滿不候補與取消規則。</label></p>
+<p id="err" class="msg"></p><button id="go">送出預約</button></form>
+<div id="done" hidden><p class="ok">預約完成。請記下這組編號，取消預約時需要用到。店家不會另行聯絡。</p><p class="code" id="code"></p><p>地點：<span data-addr></span></p><p>請加入 <a data-dc href="#" target="_blank" rel="noopener">Discord 群</a>，開店公告與異動都在群裡。</p></div>
 </main><script type="module" src="js/layout.js"></script><script type="module" src="js/book.js"></script></body></html>

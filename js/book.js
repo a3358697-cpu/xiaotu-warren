@@ -15,8 +15,8 @@ $("#f").onsubmit=async e=>{
     await fs.runTransaction(db,async t=>{
       const er=fs.doc(db,"events",evId),es=await t.get(er),s=es.data().sessions[sid];
       if(!es.data().open||s.count>=s.cap)throw new Error("full");
-      t.update(er,{[`sessions.${sid}.count`]:fs.increment(1)});
-      t.set(fs.doc(db,"bookings",code),{event:evId,session:sid,sessionLabel:s.label,name:$("#name").value.trim(),server:$("#server").value.trim(),discord:$("#dc").value.trim(),status:"active",created:fs.serverTimestamp()});
+      t.update(er,{[`sessions.${sid}.count`]:fs.increment(1),last:code});
+      t.set(fs.doc(db,"bookings",code),{event:evId,session:sid,sessionLabel:s.label,name:$("#name").value.trim(),server:$("#server").value.trim(),status:"active",created:fs.serverTimestamp()});
     });
     $("#f").hidden=true;$("#done").hidden=false;$("#code").textContent=code;
   }catch(x){err.textContent=x.message==="full"?"這個時段剛剛額滿了，請選其他場次。":"預約失敗，請重新整理後再試。";$("#go").disabled=false}

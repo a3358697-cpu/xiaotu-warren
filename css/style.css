@@ -49,6 +49,7 @@ main>section+section{border-top:1px solid var(--line);margin-top:56px;padding-to
 .flow li{flex:1;border-top:1px solid var(--gold);padding-top:14px;counter-increment:s;font-size:14px;line-height:1.7}
 .flow li::before{content:counter(s);display:block;color:var(--gold);font:400 13px var(--serif)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.list li{margin-bottom:10px;max-width:36em}
 .cols li{margin-bottom:14px;font-size:15px;line-height:1.9}
 .out{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;margin-top:72px;font:400 18px var(--serif);letter-spacing:.2em}
 .item{padding:18px 0;border-bottom:1px solid #c9a96e1c}

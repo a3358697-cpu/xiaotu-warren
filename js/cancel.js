@@ -10,7 +10,7 @@ $("#f").onsubmit=async e=>{
       if(b.data().status!=="active")throw new Error("這筆預約已經取消過了。");
       const er=fs.doc(db,"events",b.data().event);
       t.update(ref,{status:"cancelled"});
-      t.update(er,{[`sessions.${b.data().session}.count`]:fs.increment(-1)});
+      t.update(er,{[`sessions.${b.data().session}.count`]:fs.increment(-1),last:code});
     });
     $("#res").className="ok";$("#res").textContent="已取消，名額已釋出。";
   }catch(x){$("#res").className="msg";$("#res").textContent=x.message.startsWith("Missing")?"取消失敗，請稍後再試。":x.message}

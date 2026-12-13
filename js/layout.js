@@ -1,9 +1,12 @@
 import { CONFIG as C } from "../config.js";
-const pages=[["services.html","服務"],["staff.html","店員"],["menu.html","菜單"],["rules.html","須知"],["book.html","預約"],["cancel.html","取消預約"]];
+const pages=[["services.html","服務"],["staff.html","兔男"],["menu.html","菜單"],["rules.html","須知"],["book.html","預約"],["cancel.html","取消預約"]];
 const cur=document.body.dataset.page;
 const links=pages.map(([h,t])=>`<a href="${h}"${h===cur?' class="on"':""}>${t}</a>`).join("");
 document.title=`${document.title}｜${C.shopName} ${C.subName}`;
 document.body.insertAdjacentHTML("afterbegin",`<header class="top"><a class="logo" href="index.html">${C.shopName}<small>${C.subName.toUpperCase()}</small></a><nav class="bar">${links}</nav><div class="r"><a class="dc" href="${C.discord}" target="_blank" rel="noopener">Discord</a><button class="mbtn" aria-expanded="false" aria-controls="ov">MENU</button></div></header><div id="ov" class="ov" hidden><nav>${links}<a href="${C.discord}" target="_blank" rel="noopener">Discord</a></nav></div>`);
+const addr=(C.server?C.server+"　":"")+C.address;
+document.querySelectorAll("[data-addr]").forEach(e=>e.textContent=addr);
+document.querySelectorAll("[data-dc]").forEach(e=>e.href=C.discord);
 const b=document.querySelector(".mbtn"),o=document.getElementById("ov");
 const set=v=>{o.hidden=!v;b.setAttribute("aria-expanded",v);b.textContent=v?"CLOSE":"MENU";document.body.classList.toggle("lock",v)};
 b.onclick=()=>set(o.hidden);
