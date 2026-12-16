@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap");
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
-:root{--f:"Cormorant Garamond","Noto Serif TC","Songti TC",serif;--bg:#0b0a09;--bg2:#171513;--gold:#c9a96e;--line:#c9a96e30;--ink:#efe6d8;--mute:#a39a8c;--serif:var(--f);color-scheme:dark}
+:root{--f:"Noto Serif TC","Songti TC",serif;--fl:"Cormorant Garamond","Noto Serif TC",serif;--bg:#0b0a09;--bg2:#171513;--gold:#c9a96e;--line:#c9a96e30;--ink:#efe6d8;--mute:#a39a8c;--serif:var(--f);color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:400 16px/2 var(--f);letter-spacing:.04em;font-variant-numeric:lining-nums;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse 90% 45% at 50% 0,#2a1d16 0,#0b0a09 70%) no-repeat,var(--bg)}
@@ -124,3 +124,8 @@ h1,h2,.lead{color:var(--gold)}
 .lb{position:fixed;inset:0;z-index:40;background:#000000ea;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 .lb[hidden]{display:none}
 .lb img{max-width:92vw;max-height:90vh}
+.logo small,.dc,.entry .sub{font-family:var(--fl)}
+.item i{font:500 18px var(--f);letter-spacing:.04em}
+body[data-page="rules.html"] section p,.list li{position:relative;padding-left:1.7em}
+body[data-page="rules.html"] section p::before,.list li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+body[data-page="rules.html"] section p{margin-bottom:1.1em}
