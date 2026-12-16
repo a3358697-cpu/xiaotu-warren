@@ -93,7 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;p
 .chip{margin:4px 6px 4px 0;padding:6px 16px;letter-spacing:.1em}.chip.on{background:var(--gold);color:var(--bg)}
 @keyframes fade{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:no-preference){main>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms + 120ms)}}
+
 @media(max-width:860px){.bar,.top .dc{display:none}.top{grid-template-columns:1fr auto}.top .mbtn{display:inline-block}}
 @media(max-width:720px){.duo{grid-template-columns:1fr;gap:40px}.split:has(.shot),.split.rev:has(.shot){grid-template-columns:1fr;gap:28px}.rev .shot{order:0}.cols{grid-template-columns:1fr;gap:36px}.stage{grid-template-columns:1fr;gap:28px}.pic{max-width:300px}.ov nav a{font-size:28px}}
 textarea{max-width:520px;resize:vertical}
@@ -106,3 +106,21 @@ select{appearance:none;cursor:pointer}
 .flow li:last-child::after{content:""}
 h1,h2,.lead{color:var(--gold)}
 .entry h1{color:var(--ink)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.vis{opacity:1;transform:none}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:20px}
+.cal .day{display:block;text-align:left;padding:18px 20px;letter-spacing:.06em;color:var(--ink);border:1px solid var(--line);background:#ffffff06;transition:border-color .25s,background .25s}
+.cal .day:hover{background:#ffffff0c;color:var(--ink);border-color:var(--gold)}
+.cal .day b{font:500 24px var(--f);letter-spacing:.1em;margin-right:10px}
+.cal .day span{display:block;font-size:14px;color:var(--mute)}
+.cal .day b+span{display:inline}
+.cal .day em{display:block;font-style:normal;color:var(--gold);font-size:14px;margin:6px 0 4px}
+.info .tag{color:var(--ink);font-size:17px;margin:6px 0 4px}
+#album h3{margin-top:48px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.album button{padding:0;border:0;aspect-ratio:4/5;overflow:hidden;background:#171513}
+.album button:hover{background:#171513;opacity:.85}
+.album img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:fixed;inset:0;z-index:40;background:#000000ea;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:92vw;max-height:90vh}

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首頁</title><link rel="stylesheet" href="css/style.css?v=10"></head>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首頁</title><link rel="stylesheet" href="css/style.css?v=11"></head>
 <body class="home" data-page="index.html"><main class="entry">
 <h1>宵兔</h1><p class="sub">THE WARREN</p>
 <p class="tg">夜深之後，兔窩為你留一盞燈。</p>
 <a class="next" id="next" href="book.html"></a>
 <a class="btn" href="services.html">入窩</a>
-</main><script type="module" src="js/layout.js?v=10"></script>
+</main><script type="module" src="js/layout.js?v=11"></script>
 <script type="module">
 import {db,fs} from "./js/fb.js";
 try{
   const t=new Date().toLocaleDateString("sv"),s=await fs.getDocs(fs.query(fs.collection(db,"events"),fs.where("open","==",true)));
   const d=s.docs.filter(x=>x.id>=t).sort((a,b)=>a.id<b.id?-1:1)[0];
-  if(d)document.querySelector("#next").textContent="下一次開門　"+d.id.slice(5).replace("-","/")+"　"+Object.values(d.data().sessions)[0].label;
+  if(d)document.querySelector("#next").textContent="下一次開門　"+d.id.slice(5).replace("-","/")+"　"+Object.values(d.data().sessions)[0].label+(d.data().theme?"　"+d.data().theme:"");
 }catch{}
 </script></body></html>

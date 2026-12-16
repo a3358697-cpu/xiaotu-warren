@@ -11,4 +11,7 @@ const b=document.querySelector(".mbtn"),o=document.getElementById("ov");
 const set=v=>{o.hidden=!v;b.setAttribute("aria-expanded",v);b.textContent=v?"CLOSE":"MENU";document.body.classList.toggle("lock",v)};
 b.onclick=()=>set(o.hidden);
 addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
-document.querySelectorAll("main > *").forEach((el,i)=>el.style.setProperty("--i",i));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window);
+const io=calm?null:new IntersectionObserver((en,ob)=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");ob.unobserve(e.target)}}),{threshold:.08});
+window.__reveal=(els,stagger)=>{if(!io)return;[...els].forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(stagger&&i<5?i*90:0)+"ms";io.observe(el)})};
+window.__reveal(document.querySelectorAll("main > *:not(#list)"),true);

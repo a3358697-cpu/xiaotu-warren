@@ -25,11 +25,12 @@ async function load(){
   const er=fs.doc(db,"events",d),es=await fs.getDoc(er),ev=$("#ev");
   if(es.exists()){
     const e=es.data();
-    ev.innerHTML=`<p>狀態：${e.open?"開放預約中":"已關閉"}　<button id="tg">${e.open?"關閉預約":"重新開放"}</button></p>`+Object.values(e.sessions).map(s=>`<p>${esc(s.label)}：${s.count} / ${s.cap}</p>`).join("");
+    ev.innerHTML=`<p>狀態：${e.open?"開放預約中":"已關閉"}　<button id="tg">${e.open?"關閉預約":"重新開放"}</button></p>`+Object.values(e.sessions).map(s=>`<p>${esc(s.label)}：${s.count} / ${s.cap}</p>`).join("")+`<p>主題</p><input id="th" type="text" value="${esc(e.theme||"")}" placeholder="選填，例如：變裝日・黑白"><button id="sv">儲存主題</button>`;
     $("#tg").onclick=async()=>{await fs.updateDoc(er,{open:!e.open});load()};
+    $("#sv").onclick=async()=>{await fs.updateDoc(er,{theme:$("#th").value.trim()});load()};
   }else{
-    ev.innerHTML=`<p class="msg">這天尚未開放預約</p><input id="la" type="text" placeholder="第一段時間，例如 20:00"><input id="lb" type="text" placeholder="第二段時間，例如 21:00"><button id="mk">開放這天（每段 ${C.slotsPerSession} 位）</button>`;
-    $("#mk").onclick=async()=>{const s=(l,v)=>({label:v||l,cap:C.slotsPerSession,count:0});await fs.setDoc(er,{open:true,sessions:{A:s("第一段",$("#la").value),B:s("第二段",$("#lb").value)}});load()};
+    ev.innerHTML=`<p class="msg">這天尚未開放預約</p><input id="la" type="text" placeholder="第一段時間，例如 20:00"><input id="lb" type="text" placeholder="第二段時間，例如 21:00"><input id="tm" type="text" placeholder="主題（選填，例如：變裝日・黑白）"><button id="mk">開放這天（每段 ${C.slotsPerSession} 位）</button>`;
+    $("#mk").onclick=async()=>{const s=(l,v)=>({label:v||l,cap:C.slotsPerSession,count:0});await fs.setDoc(er,{open:true,theme:$("#tm").value.trim(),sessions:{A:s("第一段",$("#la").value),B:s("第二段",$("#lb").value)}});load()};
   }
   const ss=await fs.getDoc(fs.doc(db,"shifts",d)),on=new Set(ss.exists()?ss.data().staff:[]);
   $("#sh").innerHTML=staff.map(s=>`<button class="chip${on.has(s.id)?" on":""}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
